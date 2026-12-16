@@ -41,7 +41,7 @@
 .s10-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(22px,4vw,56px);align-items:start}
 .s10-col{display:grid;gap:10px}
 .s10-col h3{margin:0;font:700 .78rem/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f2ab5a}
-.s10-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:500 clamp(.82rem,1vw,.9rem)/1.5 'Montserrat',system-ui,sans-serif;color:rgba(213,232,234,.84)}
+.s10-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:500 clamp(.82rem,1vw,.9rem)/1.55 'Montserrat',system-ui,sans-serif;color:rgba(213,232,234,.84);overflow-wrap:anywhere}
 .s10-col a{color:#9ad6dc;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .s10-col a:hover{color:#fff}
 .s10-credits li{display:grid;gap:2px}
