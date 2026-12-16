@@ -124,11 +124,11 @@
     sec.classList.add('in', 'in-body');
   } else {
     new IntersectionObserver(function (entries) {
-      if (entries[0].intersectionRatio >= 0.18) sec.classList.add('in');
-    }, { threshold: [0, 0.18, 0.5] }).observe(sec);
+      if (entries[0].intersectionRatio >= 0.06) sec.classList.add('in');
+    }, { threshold: [0, 0.06, 0.25] }).observe(sec);
 
     new IntersectionObserver(function (entries) {
-      if (entries[0].intersectionRatio >= 0.18) sec.classList.add('in-body');
-    }, { threshold: [0, 0.18, 0.5] }).observe(bodyEl);
+      if (entries[0].intersectionRatio >= 0.06) sec.classList.add('in-body');
+    }, { threshold: [0, 0.06, 0.25] }).observe(bodyEl);
   }
 })();
