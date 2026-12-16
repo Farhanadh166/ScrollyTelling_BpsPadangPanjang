@@ -9,4 +9,4 @@ cap.innerHTML=D[i][0]+' tercatat di <span class="n" id="cn">'+(rm?v:0)+'</span> 
 if(!rm){var c=document.getElementById('cn'),t0=null;requestAnimationFrame(function f(ts){t0=t0||ts;var p=Math.min((ts-t0)/(300+v*45),1);c.textContent=Math.round(p*v);if(p<1)requestAnimationFrame(f)})}}
 function enter(){if(s.classList.contains('in'))return;s.classList.add('in');clearTimeout(tm);tm=setTimeout(function(){sel(2)},rm?0:1700)}
 function leave(){if(!s.classList.contains('in'))return;s.classList.remove('in');clearTimeout(tm);cap.innerHTML='';bs.forEach(function(b){b.setAttribute('aria-pressed','false')})}
-if(!('IntersectionObserver'in window)){enter()}else{new IntersectionObserver(function(e){var r=e[0].intersectionRatio;if(r>=.8)enter();else if(r<.1)leave()},{threshold:[0,.1,.2,.5,.8,1]}).observe(s)}})();
+if(!('IntersectionObserver'in window)){enter()}else{new IntersectionObserver(function(e){var r=e[0].intersectionRatio;if(r>=.18)enter();else if(r<.04)leave()},{threshold:[0,.04,.18,.5,.8,1]}).observe(s)}})();
