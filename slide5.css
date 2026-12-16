@@ -1,0 +1,759 @@
+/* SLIDE 5: Kenali Bencananya. Pembuka + kartu dalam SATU slide (2 tahap), kartu bisa dibalik dan membesar di tengah layar */
+#s5 {
+  position: relative;
+  height: 280svh;
+  --panel: #a9c5c0;
+  --teal: #28626a;
+  --ink: #1f4a52;
+  --accent: #e5a044
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) #s5 {
+    --panel: #1c4047;
+    --ink: #e8f4f5
+  }
+}
+
+:root[data-theme="dark"] #s5 {
+  --panel: #1c4047;
+  --ink: #e8f4f5
+}
+
+.s5-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--panel)
+}
+
+/* latar bersama kedua tahap */
+.s5-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1
+}
+
+.s5-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px) saturate(.9);
+  transform: scale(1.04)
+}
+
+.s5-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--panel) 66%, transparent);
+  transition: background .8s
+}
+
+#s5.p2 .s5-bg::after {
+  background: color-mix(in srgb, var(--panel) 80%, transparent)
+}
+
+/* TAHAP 1: judul pembuka */
+.s5-open {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  text-align: center;
+  padding: 0 clamp(20px, 5vw, 80px);
+  opacity: 0;
+  transform: translateY(6vh);
+  transition: opacity .7s, transform .8s cubic-bezier(.2, .7, .2, 1)
+}
+
+#s5.in:not(.p2) .s5-open {
+  opacity: 1;
+  transform: none
+}
+
+#s5.p2 .s5-open {
+  opacity: 0;
+  transform: translateY(-8vh) scale(.97);
+  pointer-events: none
+}
+
+.s5-title {
+  margin: 0;
+  font: 400 clamp(2.8rem, 8vw, 7.4rem)/1.02 'Chau Philomene One', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--teal);
+  text-shadow: .022em .03em 0 rgba(238, 243, 239, .72), .04em .055em .05em rgba(238, 243, 239, .4);
+  text-wrap: balance
+}
+
+.s5-sub {
+  margin: 0;
+  max-width: 34em;
+  font: 600 clamp(1.05rem, 1.6vw, 1.45rem)/1.5 'Montserrat', system-ui, sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(16, 36, 42, .45)
+}
+
+.s5-hint {
+  display: inline-block;
+  font: 600 .8rem 'Montserrat', system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .7;
+  animation: s5h 1.8s ease-in-out infinite
+}
+
+@keyframes s5h {
+  50% {
+    transform: translateY(7px)
+  }
+}
+
+/* TAHAP 2: kartu masuk dari kiri / kanan */
+.s5-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1180px, 92vw);
+  height: min(78svh, 700px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(12px, 2vw, 28px);
+  pointer-events: none
+}
+
+.s5-grid li {
+  min-height: 0
+}
+
+.s5-card {
+  --fx: 0;
+  --fy: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(20, 50, 56, .28);
+  color: inherit;
+  opacity: 0;
+  transform: translate(var(--fx), var(--fy)) scale(.92);
+  transition: opacity .35s, transform .4s, box-shadow .3s
+}
+
+.s5-grid li:nth-child(3n+1) .s5-card {
+  --fx: -34vw
+}
+
+.s5-grid li:nth-child(3n) .s5-card {
+  --fx: 34vw
+}
+
+.s5-grid li:nth-child(3n+2) .s5-card {
+  --fy: 34svh
+}
+
+#s5.p2 .s5-card {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity .8s, transform .9s cubic-bezier(.2, .7, .2, 1), box-shadow .3s;
+  transition-delay: calc(var(--i)*110ms)
+}
+
+#s5.p2 .s5-card:hover {
+  transform: translateY(-6px);
+  transition-delay: 0s;
+  box-shadow: 0 16px 36px rgba(20, 50, 56, .34)
+}
+
+.s5-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px
+}
+
+/* muka kartu (dipakai di grid dan di kartu yang membesar) */
+.f-img {
+  position: absolute;
+  inset: -6%;
+  display: block;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, filter
+}
+
+.s5-card:not([data-fx]) .f-img,
+.s5-zoom:not([data-fx]) .f-img {
+  inset: 0
+}
+
+.f-vid,
+.b-vid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none
+}
+
+.f-shade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(to top, rgba(31, 74, 82, .82), rgba(31, 74, 82, .12) 55%, transparent)
+}
+
+.f-name {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(40, 98, 106, .92);
+  color: #fff;
+  font: 600 clamp(.9rem, 1.25vw, 1.15rem)/1.3 'Montserrat', system-ui, sans-serif;
+  text-align: center
+}
+
+.f-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #28626a;
+  font: 700 .72rem/1.4 'Montserrat', system-ui, sans-serif
+}
+
+/* kartu membesar di tengah + latar memburam */
+.s5-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 40, 45, .38);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .5s
+}
+
+.s5-overlay[hidden] {
+  display: none
+}
+
+.s5-overlay.on {
+  opacity: 1
+}
+
+.s5-zoom {
+  position: fixed;
+  z-index: 210;
+  transform-style: preserve-3d;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45)
+}
+
+.z-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden
+}
+
+.z-back {
+  transform: rotateY(180deg);
+  background: #265961;
+  display: flex;
+  flex-direction: column;
+  color: #fff
+}
+
+.b-bg {
+  position: absolute;
+  inset: -6%;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  will-change: transform, filter
+}
+
+.s5-zoom:not([data-fx]) .b-bg {
+  inset: 0
+}
+
+.b-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(36, 86, 94, .96) 0%, rgba(36, 86, 94, .91) 34%, rgba(38, 94, 102, .78) 68%, rgba(38, 94, 102, .7) 100%)
+}
+
+.b-head {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: clamp(24px, 4vw, 34px) clamp(64px, 8vw, 76px) 0 clamp(24px, 4vw, 34px)
+}
+
+.b-head h3 {
+  margin: 0;
+  font: italic 700 clamp(1.65rem, 3vw, 2.2rem)/1.15 'Montserrat', system-ui, sans-serif;
+  color: #eef4f3;
+  letter-spacing: -.01em
+}
+
+.b-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 26px) clamp(24px, 4vw, 34px) 12px;
+  display: grid;
+  align-content: start;
+  gap: 12px
+}
+
+.b-body p {
+  margin: 0;
+  font: 700 clamp(.95rem, 1.35vw, 1.08rem)/1.48 'Montserrat', system-ui, sans-serif;
+  color: #fff
+}
+
+.b-body ul {
+  margin: 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 7px;
+  font: 500 clamp(.88rem, 1.2vw, 1rem)/1.5 'Montserrat', system-ui, sans-serif;
+  color: rgba(255, 255, 255, .94)
+}
+
+.b-body li::marker {
+  color: #e5a044
+}
+
+.b-foot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px clamp(24px, 4vw, 34px) clamp(20px, 3.5vw, 28px)
+}
+
+.b-src {
+  color: rgba(255, 255, 255, .92);
+  font: 500 clamp(.85rem, 1.15vw, .96rem)/1.35 'Montserrat', system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px
+}
+
+.b-src:hover {
+  color: #fff
+}
+
+.b-src:focus-visible {
+  outline: 2px solid #e5a044;
+  outline-offset: 3px;
+  border-radius: 4px
+}
+
+.b-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font: 700 1.45rem/1 system-ui;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .2s
+}
+
+.b-close:hover {
+  background: rgba(255, 255, 255, .28)
+}
+
+.b-close:focus-visible {
+  outline: 3px solid #e5a044;
+  outline-offset: 3px
+}
+
+/* efek hidup per bencana: aktif saat hover/fokus di grid dan saat kartu di-flip; getaran fisik dibatasi 4 detik */
+.s5-card[data-fx="gempa"]:is(:hover, :focus-visible) .f-img,
+.s5-zoom[data-fx="gempa"] .b-bg {
+  animation: fx-gempa 4s linear 1 forwards
+}
+
+.s5-card[data-fx="gunung"]:is(:hover, :focus-visible) .f-img,
+.s5-zoom[data-fx="gunung"] .b-bg {
+  animation: fx-gunung-rumble 4s ease-in-out 1 forwards
+}
+
+.s5-card[data-fx="gunung"]:is(:hover, :focus-visible) .f-img::before,
+.s5-zoom[data-fx="gunung"] .b-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 28%, rgba(255, 112, 38, .58) 0%, rgba(235, 62, 24, .28) 34%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: fx-gunung-glow 2.2s ease-in-out infinite
+}
+
+.s5-card[data-fx="banjir"]:is(:hover, :focus-visible) .f-img::before,
+.s5-zoom[data-fx="banjir"] .b-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(108deg, transparent 0 22px, rgba(225, 244, 248, .34) 22px 23.5px, transparent 23.5px 46px), repeating-linear-gradient(108deg, transparent 0 13px, rgba(205, 232, 240, .22) 13px 14px, transparent 14px 31px);
+  animation: fx-rain .78s linear infinite
+}
+
+.s5-card[data-fx="bandang"]:is(:hover, :focus-visible) .f-img,
+.s5-zoom[data-fx="bandang"] .b-bg {
+  animation: fx-bandang 4s ease-out 1 forwards
+}
+
+.s5-card[data-fx="bandang"]:is(:hover, :focus-visible) .f-img::before,
+.s5-zoom[data-fx="bandang"] .b-bg::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(112deg, transparent 0 14px, rgba(230, 248, 252, .48) 14px 16px, transparent 16px 32px), repeating-linear-gradient(112deg, transparent 0 9px, rgba(195, 228, 236, .32) 9px 10.5px, transparent 10.5px 22px);
+  animation: fx-rain-heavy .36s linear infinite
+}
+
+.s5-card[data-fx="angin"]:is(:hover, :focus-visible) .f-img,
+.s5-zoom[data-fx="angin"] .b-bg {
+  animation: fx-angin 4s ease-in-out 1 forwards
+}
+
+.s5-card[data-fx="angin"]:is(:hover, :focus-visible) .f-img::before,
+.s5-zoom[data-fx="angin"] .b-bg::before {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  pointer-events: none;
+  background-image: radial-gradient(4px 2px at 15% 25%, rgba(229, 160, 68, .75) 70%, transparent), radial-gradient(5px 2.5px at 38% 62%, rgba(169, 197, 192, .8) 70%, transparent), radial-gradient(3.5px 2px at 62% 35%, rgba(255, 255, 255, .55) 70%, transparent), radial-gradient(4.5px 2px at 80% 74%, rgba(229, 160, 68, .65) 70%, transparent), radial-gradient(3px 1.5px at 26% 80%, rgba(255, 255, 255, .5) 70%, transparent), radial-gradient(4px 2px at 52% 18%, rgba(169, 197, 192, .75) 70%, transparent);
+  background-size: 240px 180px;
+  animation: fx-wind-debris 1.15s linear infinite
+}
+
+.s5-card[data-fx="longsor"]:is(:hover, :focus-visible) .f-img,
+.s5-zoom[data-fx="longsor"] .b-bg {
+  animation: fx-longsor 4s cubic-bezier(.3, .7, .2, 1) 1 forwards
+}
+
+@keyframes fx-gempa {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    filter: blur(0)
+  }
+
+  4%,
+  12%,
+  20%,
+  28%,
+  36%,
+  44%,
+  52%,
+  60%,
+  68%,
+  76%,
+  84% {
+    transform: translate3d(-4px, 1.5px, 0) rotate(-.6deg);
+    filter: blur(.7px)
+  }
+
+  8%,
+  16%,
+  24%,
+  32%,
+  40%,
+  48%,
+  56%,
+  64%,
+  72%,
+  80% {
+    transform: translate3d(4px, -1.5px, 0) rotate(.6deg);
+    filter: blur(.4px)
+  }
+
+  90% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-.2deg);
+    filter: blur(0)
+  }
+}
+
+@keyframes fx-gunung-rumble {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0)
+  }
+
+  10%,
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-2px, 3px, 0)
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate3d(2px, -2px, 0)
+  }
+
+  90% {
+    transform: translate3d(-1px, 1px, 0)
+  }
+}
+
+@keyframes fx-gunung-glow {
+
+  0%,
+  100% {
+    opacity: .45;
+    transform: scale(.98)
+  }
+
+  50% {
+    opacity: .95;
+    transform: scale(1.06)
+  }
+}
+
+@keyframes fx-rain {
+  from {
+    transform: translate3d(-4%, 0, 0)
+  }
+
+  to {
+    transform: translate3d(6%, 18%, 0)
+  }
+}
+
+@keyframes fx-rain-heavy {
+  from {
+    transform: translate3d(-6%, 0, 0)
+  }
+
+  to {
+    transform: translate3d(9%, 22%, 0)
+  }
+}
+
+@keyframes fx-bandang {
+  0% {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(.82) contrast(1.08)
+  }
+
+  10%,
+  25%,
+  40%,
+  55%,
+  70%,
+  82% {
+    transform: translate3d(-3px, 2px, 0);
+    filter: brightness(.82) contrast(1.08)
+  }
+
+  18%,
+  33%,
+  48%,
+  63%,
+  76% {
+    transform: translate3d(3px, -2px, 0);
+    filter: brightness(.82) contrast(1.08)
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(.86) contrast(1.05)
+  }
+}
+
+@keyframes fx-angin {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg)
+  }
+
+  18% {
+    transform: translate3d(4px, 0, 0) rotate(1.3deg)
+  }
+
+  38% {
+    transform: translate3d(-3px, 0, 0) rotate(-1deg)
+  }
+
+  58% {
+    transform: translate3d(5px, 0, 0) rotate(1.6deg)
+  }
+
+  78% {
+    transform: translate3d(-2px, 0, 0) rotate(-.6deg)
+  }
+}
+
+@keyframes fx-wind-debris {
+  from {
+    transform: translate3d(-18%, 4%, 0)
+  }
+
+  to {
+    transform: translate3d(18%, -6%, 0)
+  }
+}
+
+@keyframes fx-longsor {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg)
+  }
+
+  6%,
+  14%,
+  22%,
+  30% {
+    transform: translate3d(-3px, 1px, 0) rotate(-.4deg)
+  }
+
+  10%,
+  18%,
+  26% {
+    transform: translate3d(3px, -1px, 0) rotate(.4deg)
+  }
+
+  65% {
+    transform: translate3d(2px, 14px, 0) rotate(1deg)
+  }
+
+  85% {
+    transform: translate3d(1px, 10px, 0) rotate(.6deg)
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg)
+  }
+}
+
+@media (max-width:700px) {
+  .s5-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    height: 80svh;
+    gap: 12px
+  }
+
+  .s5-grid li .s5-card {
+    --fx: 0;
+    --fy: 0
+  }
+
+  .s5-grid li:nth-child(odd) .s5-card {
+    --fx: -40vw
+  }
+
+  .s5-grid li:nth-child(even) .s5-card {
+    --fx: 40vw
+  }
+
+  .f-name {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 8px;
+    font-size: .82rem
+  }
+
+  .f-tag {
+    top: 8px;
+    left: 8px;
+    font-size: .62rem;
+    padding: 3px 9px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .s5-open,
+  .s5-card,
+  .s5-overlay,
+  .s5-bg::after {
+    transition: none !important
+  }
+
+  .s5-hint,
+  .s5-card .f-img,
+  .s5-card .f-img::before,
+  .s5-zoom .b-bg,
+  .s5-zoom .b-bg::before {
+    animation: none !important
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .s5-open,
+  .s5-card,
+  .s5-overlay,
+  .s5-bg::after {
+    transition: none !important
+  }
+
+  .s5-hint,
+  .s5-card .f-img,
+  .s5-card .f-img::before,
+  .s5-zoom .b-bg,
+  .s5-zoom .b-bg::before {
+    animation: none !important
+  }
+
+  .f-vid,
+  .b-vid {
+    display: none !important
+  }
+}

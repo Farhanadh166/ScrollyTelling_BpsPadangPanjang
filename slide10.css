@@ -1,0 +1,65 @@
+/* SLIDE 10: Penutup Scrollytelling (Cinematic Full-Bleed + Gradasi Bawah + Footer Akhir) */
+
+#s10{position:relative;--s10-bg:#a9c5c0;background:var(--s10-bg);color:var(--ink);overflow:hidden;isolation:isolate}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #s10{--s10-bg:#1c4047}}
+:root[data-theme="dark"] #s10{--s10-bg:#1c4047}
+
+.s10-scene{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.s10-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transform:scale(1.03);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#s10.in .s10-bg{transform:scale(1)}
+
+/* pendar lampu makan malam hangat */
+.s10-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 52% 18%,rgba(242,171,90,.22) 0%,transparent 48%);mix-blend-mode:screen;animation:s10lamp 4s ease-in-out infinite}
+@keyframes s10lamp{0%,100%{opacity:.65}50%{opacity:1}}
+
+/* gradasi bawah memakai warna latar Slide 4 (#a9c5c0 / #1c4047) */
+.s10-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--s10-bg) 0%,color-mix(in srgb,var(--s10-bg) 90%,transparent) 24%,color-mix(in srgb,var(--s10-bg) 52%,transparent) 46%,color-mix(in srgb,var(--s10-bg) 10%,transparent) 66%,transparent 82%)}
+
+.s10-copy{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:clamp(32px,5svh,64px) clamp(22px,4vw,64px);display:grid;gap:12px}
+.s10-lead,.s10-say,.s10-reply{margin:0;max-width:44em;opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+#s10.in .s10-lead,#s10.in .s10-say,#s10.in .s10-reply{opacity:1;transform:none;transition-delay:calc(var(--o,0)*150ms)}
+
+.s10-lead{font:500 clamp(.92rem,1.2vw,1.08rem)/1.5 'Montserrat',system-ui,sans-serif;color:var(--teal);letter-spacing:.02em}
+.s10-say{font:600 clamp(1.12rem,1.8vw,1.5rem)/1.45 'Montserrat',system-ui,sans-serif;color:var(--ink);text-wrap:balance}
+.s10-reply{font:500 clamp(1.02rem,1.5vw,1.28rem)/1.55 'Montserrat',system-ui,sans-serif;color:var(--ink);text-wrap:balance}
+.s10-reply strong{color:var(--teal);font-weight:700}
+
+/* footer penutup cerita: memakai warna gelap #10242a */
+.s10-end{background:#10242a;color:#eef4f5;padding:clamp(28px,4.5svh,46px) clamp(22px,4vw,64px) clamp(36px,5svh,56px)}
+.s10-end-in{max-width:1280px;margin:0 auto;display:grid;gap:clamp(22px,3svh,32px)}
+.s10-end-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:clamp(16px,2.5svh,24px);border-bottom:1px solid rgba(154,214,220,.16)}
+.s10-brand{display:flex;align-items:center;gap:16px;max-width:680px}
+.s10-logo{height:44px;width:auto;flex:none;border-radius:8px;background:rgba(255,255,255,.94);padding:4px 8px}
+.s10-brand-copy{display:grid;gap:3px}
+.s10-brand-copy strong{font:700 clamp(.98rem,1.25vw,1.14rem)/1.3 'Montserrat',system-ui,sans-serif;color:#fff}
+.s10-brand-copy span{font:500 clamp(.8rem,1vw,.9rem)/1.45 'Montserrat',system-ui,sans-serif;color:rgba(213,232,234,.78)}
+
+.s10-top{padding:10px 18px;border-radius:12px;font:600 clamp(.84rem,1vw,.92rem)/1.25 'Montserrat',system-ui,sans-serif;cursor:pointer;border:2px solid #e5a044;background:#e5a044;color:#10242a;transition:transform .2s,background .2s,border-color .2s}
+.s10-top:hover{transform:translateY(-1px);background:#f2ab5a;border-color:#f2ab5a}
+.s10-top:focus-visible,.s10-col a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+
+.s10-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(22px,4vw,56px);align-items:start}
+.s10-col{display:grid;gap:10px}
+.s10-col h3{margin:0;font:700 .78rem/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f2ab5a}
+.s10-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:500 clamp(.82rem,1vw,.9rem)/1.5 'Montserrat',system-ui,sans-serif;color:rgba(213,232,234,.84)}
+.s10-col a{color:#9ad6dc;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.s10-col a:hover{color:#fff}
+.s10-credits li{display:grid;gap:2px}
+.s10-credits strong{color:#fff;font-weight:700}
+.s10-credits span{color:rgba(213,232,234,.88)}
+.s10-credits em{font-style:normal;color:rgba(213,232,234,.68)}
+
+@media (max-width:820px){
+.s10-cols{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:700px){
+.s10-scene{min-height:84svh}
+.s10-bg{object-position:center 20%}
+.s10-brand{align-items:flex-start}
+.s10-logo{height:38px}
+.s10-top{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+.s10-bg,.s10-lead,.s10-say,.s10-reply,.s10-top{transition:none!important}
+.s10-glow{animation:none}
+}

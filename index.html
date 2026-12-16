@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Di Balik Tenangnya Kota Padang Panjang</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Chau+Philomene+One&family=Montserrat:ital,wght@0,500;0,600;0,700;1,700&display=swap">
+  <link rel="stylesheet" href="umum.css?v=4">
+  <link rel="stylesheet" href="slide1.css">
+  <link rel="stylesheet" href="slide2.css">
+  <link rel="stylesheet" href="slide3.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="slide4.css">
+  <link rel="stylesheet" href="slide5.css">
+  <link rel="stylesheet" href="slide6.css">
+  <link rel="stylesheet" href="slide7.css">
+  <link rel="stylesheet" href="slide8.css">
+  <link rel="stylesheet" href="slide9.css">
+  <link rel="stylesheet" href="slide10.css">
+</head>
+
+<body>
+  <div class="story-progress" id="story-progress" role="progressbar" aria-label="Progres membaca" aria-valuemin="0"
+    aria-valuemax="100" aria-valuenow="0"><span class="story-progress__fill" aria-hidden="true"></span></div>
+  <audio id="bgm" src="musik.mp3" loop preload="none"></audio>
+  <button type="button" class="audio-toggle" id="audio-toggle" aria-label="Putar musik latar" aria-pressed="false"
+    title="Putar / hentikan musik latar">
+    <svg class="ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path d="M23 9l-6 6M17 9l6 6" />
+    </svg>
+    <svg class="ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+  </button>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false"
+    title="Ganti tema terang/gelap">
+    <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path
+        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  </button>
+  <nav class="story-nav" id="story-nav" aria-label="Navigasi bab cerita">
+    <button type="button" class="story-dot" data-target="hero" data-label="1 · Pembuka" aria-label="Ke Bab 1: Pembuka"
+      aria-current="true"></button>
+    <button type="button" class="story-dot" data-target="s2" data-label="2 · Jalur Evakuasi"
+      aria-label="Ke Bab 2: Jalur Evakuasi"></button>
+    <button type="button" class="story-dot" data-target="s3" data-label="3 · Membaca Angka"
+      aria-label="Ke Bab 3: Membaca Angka"></button>
+    <button type="button" class="story-dot" data-target="s4" data-label="4 · Peta Kelurahan"
+      aria-label="Ke Bab 4: Peta Kelurahan"></button>
+    <button type="button" class="story-dot" data-target="s5" data-label="5 · Kenali Bencananya"
+      aria-label="Ke Bab 5: Kenali Bencananya"></button>
+    <button type="button" class="story-dot" data-target="s6" data-label="6 · Aktivitas Manusia"
+      aria-label="Ke Bab 6: Aktivitas Manusia"></button>
+    <button type="button" class="story-dot" data-target="s7" data-label="7 · Dampak Iklim"
+      aria-label="Ke Bab 7: Dampak Iklim"></button>
+    <button type="button" class="story-dot" data-target="s8" data-label="8 · Sarana Mitigasi"
+      aria-label="Ke Bab 8: Sarana Mitigasi"></button>
+    <button type="button" class="story-dot" data-target="s9" data-label="9 · Kabar Sumbar"
+      aria-label="Ke Bab 9: Kabar Sumbar"></button>
+    <button type="button" class="story-dot" data-target="s10" data-label="10 · Penutup"
+      aria-label="Ke Bab 10: Penutup"></button>
+  </nav>
+  <!-- ===== SLIDE 1 ===== -->
+  <header class="hero" id="hero">
+    <img class="logo" alt="Badan Pusat Statistik Kota Padang Panjang" src="logo-bps-padang-panjang.webp">
+    <div class="txt">
+      <h1><span>Di Balik Tenangnya</span><span>Kota Padang Panjang</span></h1>
+      <p class="lead">Sore itu, Rani dan adiknya pulang dari pasar. Di simpang jalan, sebuah rambu membuat langkah
+        mereka terhenti.</p>
+      <button class="btn" id="go"><svg viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M1 2h18L10 17z" fill="currentColor" />
+        </svg>Mulai cerita</button>
+    </div>
+    <div class="stage" role="img"
+      aria-label="Lukisan cat air gerbang Selamat Datang di Padang Panjang dengan sebuah truk hijau di jalan di depannya.">
+      <div class="track" aria-hidden="true"><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i></div>
+    </div>
+  </header>
+  <!-- ===== SLIDE 2 ===== -->
+  <section id="s2" aria-label="Percakapan Rani dan adiknya di pasar">
+    <div class="pin">
+      <div class="scene" style="position:absolute;inset:0">
+        <img class="bg2" alt="" src="slide2-latar-pasar.webp" loading="lazy" decoding="async">
+        <img class="pose p3 on" alt="Rani dan adiknya berdiri membelakangi, memandang ke depan"
+          src="slide2-pose-4.webp" loading="lazy" decoding="async">
+        <img class="pose p0" alt="Rani dan adiknya melihat rambu; adik menunjuk" src="slide2-pose-1.webp"
+          loading="lazy" decoding="async">
+        <img class="pose p1" alt="Adik bertanya kepada Rani" src="slide2-pose-2.webp" loading="lazy"
+          decoding="async">
+        <img class="pose p2" alt="Rani menjelaskan kepada adik" src="slide2-pose-3.webp" loading="lazy"
+          decoding="async">
+        <div class="fade"></div>
+      </div>
+      <div class="chat" style="display:contents">
+        <p class="bub k b1" data-pose="1">“Kak, kalau kita ikuti panah itu, sampainya di mana?”</p>
+        <p class="bub r b2" data-pose="3">“Itu rambu jalur evakuasi, Dik. Artinya arah aman bagi warga jika terjadi
+          bencana, misalnya gempa atau banjir. Panahnya menuju titik kumpul.”</p>
+        <p class="bub k b3" data-pose="2">“Memangnya di Kota Padang Panjang sering terjadi bencana, Kak?”</p>
+        <p class="bub r b4" data-pose="3">“Yuk, kita cari tahu!”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 3 ===== -->
+
+  <div class="tahan">
+    <section id="s3" aria-label="Membaca angka bencana alam di Kota Padang Panjang">
+      <div class="s3in">
+        <div class="s3l">
+          <h2 class="hl" style="--o:0">Membaca Angka</h2>
+          <div class="s3txt" style="--o:1">
+            <p class="intro">Sesampainya di rumah, Rani mengajak adiknya melihat data bencana di Kota Padang Panjang.
+            </p>
+            <p class="mis">“Sembilan kali banjir, Kak?”</p>
+            <p class="say">“Coba lihat satuannya, Dik. Yang dihitung di sini adalah <mark>kelurahan</mark>, bukan
+              kejadian.”</p>
+          </div>
+        </div>
+        <div class="card3" style="--o:2">
+          <h3>Banyaknya kelurahan menurut jenis bencana alam</h3>
+          <p class="sub">Kota Padang Panjang · Januari 2024–Mei 2025</p>
+          <div class="win" id="win">
+            <ul class="rows" id="rows" role="list"></ul>
+          </div>
+          <p class="cap" id="cap" aria-live="polite"></p>
+          <p class="note3"><i>i</i><span>Satu titik mewakili satu kelurahan dari 16 kelurahan. Titik hanya menghitung
+              jumlah dan tidak menunjuk kelurahan tertentu, karena data belum menyebut kelurahan mana yang
+              terdampak.</span></p>
+          <a class="src" href="https://padangpanjangkota.bps.go.id" target="_blank" rel="noopener noreferrer"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1-2-2h5" />
+            </svg>Buka situs BPS Kota Padang Panjang</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SLIDE 4 ===== -->
+
+  <div class="tahan">
+    <section id="s4" aria-label="Peta kelurahan Kota Padang Panjang">
+      <div class="s4in">
+        <div class="s4-map-card">
+          <div class="s4-map-toolbar" role="group" aria-label="Kontrol tampilan peta">
+            <button class="map-mode" id="map-mode-2d" type="button" aria-pressed="true" disabled>2D</button>
+            <button class="map-mode" id="map-mode-3d" type="button" aria-pressed="false" disabled>3D</button>
+            <span class="s4-toolbar-sep" aria-hidden="true"></span>
+            <button class="map-reset" id="map-reset" type="button" aria-label="Tampilkan seluruh kelurahan"
+              title="Lihat seluruh kota" disabled>Semua</button>
+          </div>
+          <div id="ward-map" role="region" aria-label="Peta interaktif 16 kelurahan di Kota Padang Panjang"></div>
+          <div class="s4-map-labels" id="map-labels" aria-hidden="true"></div>
+          <div class="s4-map-tooltip" id="map-tooltip" role="tooltip" hidden>
+            <strong id="map-tooltip-name"></strong>
+            <span id="map-tooltip-district"></span>
+          </div>
+          <p class="map-status" id="map-status" role="status" aria-live="polite">Memuat peta kelurahan…</p>
+          <div class="s4-map-legend" aria-label="Warna kecamatan">
+            <span><i></i> Padang Panjang Barat</span>
+            <span><i class="timur"></i> Padang Panjang Timur</span>
+          </div>
+        </div>
+        <div class="s4-copy">
+          <p class="s4-kicker">Mengenal wilayah</p>
+          <h2 class="s4-title">Di mana<br><span class="accent">kelurahan</span> kita?</h2>
+          <p class="s4-intro">Adik Rani mencoba mencari kelurahannya.<br>Pada peta ini, mereka bisa melihat bentuk dan
+            luas wilayah di dua kecamatan Padang Panjang.</p>
+          <div class="s4-stats" aria-label="Ringkasan wilayah">
+            <div class="s4-stat"><strong>16</strong><span>kelurahan</span></div>
+            <div class="s4-stat"><strong>2</strong><span>kecamatan</span></div>
+          </div>
+          <div class="s4-ward-info" aria-live="polite" aria-atomic="true">
+            <strong id="ward-detail-name">Pilih kelurahan</strong>
+            <span id="ward-detail-district">Klik wilayah pada peta untuk melihat detailnya.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SLIDE 5: KENALI BENCANANYA (pembuka + kartu = satu slide, dua tahap) ===== -->
+  <section id="s5" aria-label="Kenali bencananya">
+    <div class="s5-pin">
+      <div class="s5-bg" aria-hidden="true"><img src="slide2-latar-pasar.webp" alt="" loading="lazy"
+          decoding="async"></div>
+      <div class="s5-open">
+        <h2 class="s5-title">Kenali Bencananya</h2>
+        <p class="s5-sub">Rani memilih kartu gempa. Adiknya memilih banjir. Ketuk kartu untuk mengenal tiap bencana.</p>
+        <span class="s5-hint" aria-hidden="true">Gulir</span>
+      </div>
+      <ul class="s5-grid" aria-label="Kartu bencana"></ul>
+    </div>
+  </section>
+  <div class="s5-overlay" hidden></div>
+
+  <!-- ===== SLIDE 6: AKTIVITAS MANUSIA (BPS Podes 2025 Tabel 7.3) ===== -->
+  <div class="tahan">
+    <section id="s6" aria-label="Aktivitas manusia yang memengaruhi lingkungan">
+      <div class="s6in">
+        <div class="s6-left">
+          <h2 class="s6-title" style="--o:0">Aktivitas<br>Manusia</h2>
+          <div class="s6-story" id="s6-story" style="--o:1" aria-live="polite">
+            <p class="s6-p">Tabel berikutnya mengingatkan Rani pada jalan pulang dari pasar. Kali ini ia membaca tentang
+              perubahan yang tercatat di lingkungan warga.</p>
+            <p class="s6-p">Ia berhenti pada temuan tentang bertambahnya kepemilikan kendaraan roda empat atau lebih.
+            </p>
+          </div>
+          <div class="s6-nav" style="--o:2">
+            <button type="button" class="s6-next" id="s6-next">
+              <span>Lihat aktivitas lain</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 4v12M5 11l5 5 5-5" />
+              </svg>
+            </button>
+            <div class="s6-meta">
+              <div class="s6-dots" id="s6-dots" role="tablist" aria-label="Pilih aktivitas manusia"></div>
+              <span class="s6-count" id="s6-count">1 / 5</span>
+            </div>
+            <p class="s6-src">Sumber: BPS Kota Padang Panjang · Podes 2025 (Tabel 7.3, kondisi 5 tahun terakhir)</p>
+          </div>
+        </div>
+        <div class="s6-right" style="--o:1">
+          <div class="s6-stat" id="s6-stat" aria-live="polite" aria-atomic="true">
+            <strong class="s6-num" id="s6-num">14</strong>
+            <div class="s6-stat-copy">
+              <strong class="s6-unit" id="s6-unit">Kelurahan</strong>
+              <p class="s6-desc" id="s6-desc">mencatat peningkatan kepemilikan kendaraan bermotor roda empat atau lebih.
+              </p>
+              <div class="s6-districts" id="s6-districts">
+                <span>Barat: <b>7</b></span>
+                <span>Timur: <b>7</b></span>
+              </div>
+            </div>
+          </div>
+          <figure class="s6-visual" id="s6-visual">
+            <img id="s6-img" src="slide6-1.webp"
+              alt="Ilustrasi peningkatan kepemilikan kendaraan roda empat atau lebih" loading="lazy">
+          </figure>
+          <p class="s6-foot">Aktivitas manusia dan perubahan lingkungan menjadi salah satu konteks penting untuk
+            memahami dampak perubahan iklim terhadap kehidupan masyarakat.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SLIDE 7: BAGAIMANA PERUBAHAN IKLIM DIRASAKAN MASYARAKAT ===== -->
+  <section id="s7" aria-label="Bagaimana perubahan iklim dirasakan masyarakat">
+    <div class="s7-bg" aria-hidden="true"><img src="slide7.webp" alt="" loading="lazy"></div>
+
+    <!-- ADEGAN 1: Gambar tajam + pembuka langsung di sisi kiri yang memblur -->
+    <div class="s7-open" id="s7-open">
+      <div class="s7-open-copy">
+        <span class="s7-kicker">Bagian 1 · Kelangkaan Air</span>
+        <h2 class="s7-title">Bagaimana Perubahan Iklim Dirasakan Masyarakat?</h2>
+        <p class="s7-p s7-lead">“Kalau yang ini artinya apa, Kak?”</p>
+        <p class="s7-p">Jari adik Rani berhenti di kata <strong>air</strong>. “Ada kelurahan yang melaporkan kelangkaan
+          air,” jawab Rani. Pada baris berikutnya, mereka menemukan dampak lain yang dirasakan.</p>
+        <span class="s7-hint" aria-hidden="true">Gulir untuk melihat data ↓</span>
+      </div>
+    </div>
+
+    <!-- ADEGAN 2: Gambar memblur + data kartu & grafik sticky -->
+    <div class="s7in" id="s7-data">
+      <div class="s7-steps">
+        <article class="s7-step s7-step-card is-active" data-step="1" data-bar="0">
+          <span class="s7-kicker">Dampak 1 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Kelangkaan air</h3><span class="s7-mini-badge">3 kelurahan</span>
+          </div>
+          <p class="s7-p">Berkurangnya ketersediaan air bersih akibat kemarau panjang dan perubahan pola hujan.
+            Kelangkaan air dilaporkan di 3 kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>3</b></span><span>Timur: <b>–</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-card" data-step="2" data-bar="1">
+          <span class="s7-kicker">Dampak 2 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Kesulitan bertani</h3><span class="s7-mini-badge">2 kelurahan</span>
+          </div>
+          <p class="s7-p">Aktivitas pertanian dapat terganggu akibat hama, kekeringan, perubahan musim, atau cuaca
+            ekstrem. Kesulitan bertani dilaporkan di 2 kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>2</b></span><span>Timur: <b>–</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-card" data-step="3" data-bar="2">
+          <span class="s7-kicker">Dampak 3 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Kehilangan mata pencaharian</h3><span class="s7-mini-badge">2 kelurahan</span>
+          </div>
+          <p class="s7-p">Hilangnya pekerjaan atau penghasilan yang bergantung pada sumber daya alam. Kehilangan mata
+            pencaharian tercatat di 2 kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>1</b></span><span>Timur: <b>1</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-card" data-step="4" data-bar="3">
+          <span class="s7-kicker">Dampak 4 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Gangguan kesehatan</h3><span class="s7-mini-badge">11 kelurahan</span>
+          </div>
+          <p class="s7-p">Peningkatan kasus pneumonia, malaria, atau DBD dalam lima tahun terakhir yang dikaitkan dengan
+            perubahan iklim. Gangguan kesehatan tercatat di 11 kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>7</b></span><span>Timur: <b>4</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-card" data-step="5" data-bar="4">
+          <span class="s7-kicker">Dampak 5 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Kerusakan rumah dan harta benda</h3><span class="s7-mini-badge">10 kelurahan</span>
+          </div>
+          <p class="s7-p">Kerusakan fisik akibat bencana terkait iklim. Kerusakan rumah atau harta benda tercatat di 10
+            kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>4</b></span><span>Timur: <b>6</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-card" data-step="6" data-bar="5">
+          <span class="s7-kicker">Dampak 6 dari 6</span>
+          <div class="s7-mini-head">
+            <h3>Gagal panen</h3><span class="s7-mini-badge">3 kelurahan</span>
+          </div>
+          <p class="s7-p">Penurunan atau hilangnya hasil pertanian maupun peternakan akibat kondisi cuaca dan iklim.
+            Gagal panen atau kerusakan tanaman dilaporkan di 3 kelurahan.</p>
+          <div class="s7-mini-dist"><span>Barat: <b>1</b></span><span>Timur: <b>2</b></span></div>
+        </article>
+
+        <article class="s7-step s7-step-end" data-step="7">
+          <span class="s7-kicker">Transisi · Menuju Upaya Mitigasi</span>
+          <blockquote class="s7-quote">
+            <p>Melihat berbagai dampak tersebut, kesiapan menghadapi bencana menjadi hal yang tidak kalah penting.</p>
+            <p><strong>Lalu, upaya mitigasi apa saja yang sudah tersedia di Padang Panjang?</strong></p>
+          </blockquote>
+        </article>
+      </div>
+      <div class="s7-stage">
+        <div class="s7-card" id="s7-card">
+          <div class="s7-card-head">
+            <h3>Memahami dampak perubahan iklim<sup>*</sup></h3>
+            <p class="s7-sub">Banyaknya kelurahan terdampak dari 16 kelurahan · Kota Padang Panjang</p>
+            <div class="s7-legend" aria-label="Keterangan warna kecamatan">
+              <span><i></i> Padang Panjang Barat</span>
+              <span><i class="timur"></i> Padang Panjang Timur</span>
+            </div>
+          </div>
+          <ul class="s7-bars" id="s7-bars" role="list"></ul>
+          <p class="s7-info" id="s7-info" aria-live="polite">Ketuk batang untuk membaca penjelasan tiap dampak.</p>
+          <p class="s7-note"><sup>*</sup> Kondisi 5 tahun terakhir sebelum Podes 2025 (tanda – berarti nol). Satu
+            kelurahan dapat melaporkan lebih dari satu dampak · Sumber: BPS Kota Padang Panjang</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 8: RAMBU ITU MUNCUL LAGI (PENUTUP: PEMBUKA + ISI) ===== -->
+  <section id="s8" aria-label="Rambu itu muncul lagi">
+    <div class="s8-open" id="s8-open">
+      <div class="s8-route-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 500" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path class="s8-route-line" d="M-40 370 C 260 370, 320 150, 600 150 C 880 150, 940 340, 1240 340"
+            stroke="currentColor" stroke-width="3" stroke-dasharray="14 14" />
+          <path class="s8-route-line s8-route-line-2"
+            d="M-40 410 C 300 410, 380 200, 620 200 C 860 200, 920 380, 1240 380" stroke="currentColor" stroke-width="2"
+            stroke-dasharray="8 12" />
+        </svg>
+      </div>
+      <div class="s8-open-in">
+        <div class="s8-emblem" style="--o:0">
+          <span class="s8-emblem-ring" aria-hidden="true"></span>
+          <img class="s8-emblem-img" src="jalurevakuasi.png" alt="Rambu jalur evakuasi" loading="lazy"
+            decoding="async">
+        </div>
+        <h2 class="s8-title" style="--o:1">Rambu Itu<br>Muncul Lagi</h2>
+        <p class="s8-lead" style="--o:2">Di daftar sarana mitigasi, Rani mengenali sesuatu yang dilihatnya sore tadi.
+          <strong>“Dik, ini dia. Rambu jalur evakuasi.”</strong>
+        </p>
+        <span class="s8-hint" style="--o:3" aria-hidden="true">Gulir untuk melihat sarana ↓</span>
+      </div>
+    </div>
+
+    <div class="s8in" id="s8-body">
+      <header class="s8-head" style="--o:0">
+        <div class="s8-head-main">
+          <span class="s8-kicker">Sarana Mitigasi Bencana</span>
+          <h3>Apa yang tersedia di kelurahan?</h3>
+        </div>
+      </header>
+
+      <div class="s8-stage">
+        <ul class="s8-grid" id="s8-grid" role="list"></ul>
+        <div class="s8-spotlight" id="s8-spotlight" style="--o:3" aria-live="polite">
+          <div class="s8-spot-art" id="s8-spot-art" aria-hidden="true"></div>
+          <div class="s8-spot-body" id="s8-spot-body">
+            <span class="s8-spot-step" id="s8-spot-step"></span>
+            <h4 id="s8-spot-title"></h4>
+            <p class="s8-spot-tip" id="s8-spot-tip"></p>
+            <div class="s8-spot-q" id="s8-spot-q"></div>
+            <div class="s8-spot-nav">
+              <div class="s8-spot-dots" id="s8-spot-dots" role="tablist" aria-label="Pilih sarana mitigasi"></div>
+              <button type="button" class="s8-next" id="s8-next">Sarana berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 9: KABAR DARI SUMATERA BARAT ===== -->
+  <section id="s9" aria-label="Kabar dari Sumatera Barat">
+    <div class="s9in">
+      <div class="s9-left">
+        <span class="s9-kicker" style="--o:0">Informasi daerah</span>
+        <h2 class="s9-title" style="--o:1">Kabar dari<br>Sumatera Barat</h2>
+        <p class="s9-p" style="--o:2">Sebelum menutup ponsel, Rani memeriksa kabar daerah. Ia membaca dua hal terlebih
+          dahulu.</p>
+        <div class="s9-qs" style="--o:3" role="group" aria-label="Pertanyaan panduan Rani">
+          <button type="button" class="s9-q" data-target="region" aria-pressed="true">
+            <span class="s9-q-num">1</span>
+            <span>Wilayah mana yang disebut?</span>
+          </button>
+          <button type="button" class="s9-q" data-target="period" aria-pressed="false">
+            <span class="s9-q-num">2</span>
+            <span>Sampai kapan pengumumannya berlaku?</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="s9-card" style="--o:2" aria-label="Pengumuman siaga darurat bencana hidrometeorologi">
+        <div class="s9-card-top">
+          <span class="s9-card-label">Informasi daerah</span>
+          <span class="s9-card-sk">SK No. 360-693-2026</span>
+        </div>
+        <h3 class="s9-card-title">Siaga darurat bencana hidrometeorologi</h3>
+        <div class="s9-facts">
+          <button type="button" class="s9-fact is-active" id="s9-fact-region" data-target="region">
+            <span class="s9-fact-label">Wilayah</span>
+            <strong>Provinsi Sumatera Barat</strong>
+          </button>
+          <button type="button" class="s9-fact" id="s9-fact-period" data-target="period">
+            <span class="s9-fact-label">Periode pengumuman</span>
+            <strong>16 November 2026 – 18 Januari 2027</strong>
+            <span class="s9-timeline" aria-hidden="true"><i></i></span>
+            <span class="s9-fact-meta">64 hari masa berlaku</span>
+          </button>
+        </div>
+        <p class="s9-scope">Pengumuman ini mencakup banjir, banjir bandang, tanah longsor, dan cuaca ekstrem di Provinsi
+          Sumatera Barat.</p>
+        <ul class="s9-tags" aria-label="Jenis bencana yang dicakup">
+          <li>Banjir</li>
+          <li>Banjir bandang</li>
+          <li>Tanah longsor</li>
+          <li>Cuaca ekstrem</li>
+        </ul>
+        <p class="s9-ref">SK Gubernur Sumatera Barat Nomor 360-693-2026, sebagaimana diberitakan pemerintah daerah.
+          Periksa pembaruan melalui BPBD.</p>
+        <div class="s9-links">
+          <a class="s9-btn s9-btn-ig" href="https://www.instagram.com/share/BCRC6tziQY" target="_blank"
+            rel="noopener noreferrer">
+            <span>Baca berita di IG BPBD</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+            </svg>
+          </a>
+          <a class="s9-btn s9-btn-portal" href="https://bpbd.sumbarprov.go.id/" target="_blank"
+            rel="noopener noreferrer">
+            <span>Portal BPBD Sumbar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SLIDE 10: PENUTUP (MAKAN MALAM BERSAMA IBU) ===== -->
+  <section id="s10" aria-label="Penutup cerita Rani dan keluarganya">
+    <div class="s10-scene">
+      <img class="s10-bg" src="slide9.webp"
+        alt="Rani, adiknya, dan Ibu makan malam bersama di bawah lampu hangat" loading="lazy">
+      <div class="s10-glow" aria-hidden="true"></div>
+      <div class="s10-shade" aria-hidden="true"></div>
+      <div class="s10-copy">
+        <p class="s10-lead" style="--o:0">Saat makan malam, adiknya masih ingat panah di rambu itu.</p>
+        <p class="s10-say" style="--o:1">“Kak, besok kita cari tahu panah itu sampai ke titik kumpulnya, yuk?”</p>
+        <p class="s10-reply" style="--o:2">Rani mengangguk. “Iya. Kita ajak Ibu juga, supaya kita sama-sama tahu
+          jalur dan titik kumpulnya.”</p>
+      </div>
+    </div>
+    <footer class="s10-end">
+      <div class="s10-end-in">
+        <div class="s10-end-top">
+          <div class="s10-brand">
+            <img class="s10-logo" src="logo-bps-padang-panjang.webp" alt="BPS Kota Padang Panjang"
+              loading="lazy">
+            <div class="s10-brand-copy">
+              <strong>BPS Kota Padang Panjang</strong>
+              <span>Kesiapsiagaan dimulai dari keluarga — kenali jalur evakuasi dan titik kumpul terdekat.</span>
+            </div>
+          </div>
+          <button type="button" class="s10-top" id="s10-top">Baca dari awal ↑</button>
+        </div>
+
+        <div class="s10-cols">
+          <div class="s10-col">
+            <h3>Sumber Data</h3>
+            <ul>
+              <li><a href="https://padangpanjangkota.bps.go.id" target="_blank" rel="noopener noreferrer">BPS Kota
+                  Padang Panjang</a> — Statistik Potensi Desa (Podes) 2025 &amp; Peta Wilayah Kelurahan</li>
+              <li><a href="https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf"
+                  target="_blank" rel="noopener noreferrer">BNPB</a> — Buku Saku Tanggap Tangkas Tangguh Menghadapi
+                Bencana</li>
+              <li><a href="https://bpbd.sumbarprov.go.id/" target="_blank" rel="noopener noreferrer">BPBD Provinsi
+                  Sumatera Barat</a> — SK Gubernur Sumbar No. 360-693-2026 (<a
+                  href="https://www.instagram.com/share/BCRC6tziQY" target="_blank" rel="noopener noreferrer">IG
+                  BPBD</a>)</li>
+            </ul>
+          </div>
+          <div class="s10-col">
+            <h3>Penyusun</h3>
+            <ul class="s10-credits">
+              <li><strong>Design, Ilustrator &amp; Cerita Data</strong><span>Defani Ananda <em>(Asisten Publisitas dan
+                    Kehumasan)</em></span></li>
+              <li><strong>UI &amp; UX</strong><span>Farhan Adha <em>(Asisten Pranata Komputer)</em></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script src="slide1.js?v=4"></script>
+  <script src="slide2.js"></script>
+  <script src="slide3.js"></script>
+  <script src="peta-data.js"></script>
+  <script src="peta-map.js"></script>
+  <script type="module">
+    try {
+      const maplibregl = await import('https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs');
+      window.maplibregl = maplibregl;
+    } catch (error) {
+      console.error('MapLibre GL JS gagal dimuat:', error);
+      window.maplibregl = null;
+    }
+    await import('./slide4.js');
+  </script>
+  <script src="slide5.js"></script>
+  <script src="slide6.js"></script>
+  <script src="slide7.js"></script>
+  <script src="slide8.js"></script>
+  <script src="slide9.js"></script>
+  <script src="slide10.js"></script>
+</body>
+
+</html>

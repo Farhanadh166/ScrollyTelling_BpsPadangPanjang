@@ -1,0 +1,59 @@
+/* SLIDE 3: Membaca Angka (judul, kartu percakapan, kartu data) */
+
+#s3{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;--panel:#a9c5c0;--card:#e7ece8;--glass:rgba(231,236,232,.72);--t3:#28626a;background:var(--panel);isolation:isolate}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #s3{--panel:#1c4047;--card:#d9e8e8;--glass:rgba(217,232,232,.78)}}
+:root[data-theme="dark"] #s3{--panel:#1c4047;--card:#d9e8e8;--glass:rgba(217,232,232,.78)}
+#s3{--bgi:url(slide3-latar-rumah.webp)}
+#s3::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bgi) left center/cover no-repeat}
+#s3::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,var(--panel) 0,var(--panel) 26%,color-mix(in srgb,var(--panel) 52%,transparent) 64%,color-mix(in srgb,var(--panel) 52%,transparent) 100%);pointer-events:none}
+.s3in{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%;max-width:1400px;margin:0 auto;padding:clamp(40px,6vw,84px) clamp(20px,4vw,64px)}
+.s3l{display:grid;gap:clamp(16px,2vw,28px);justify-items:start;width:100%}
+.s3l>*,.card3{opacity:0;transition:opacity .45s,transform .5s}
+.s3l>*{transform:translateX(-48px)}
+.card3{transform:translateX(64px) scale(.97)}
+#s3.in .s3l>*,#s3.in .card3{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--o,0)*140ms)}
+.s3txt{width:100%;background:var(--glass);border-radius:22px;padding:clamp(20px,2.6vw,38px);color:var(--t3);backdrop-filter:blur(3px);display:grid;gap:clamp(16px,2vw,26px);box-shadow:0 10px 28px #0002}
+.s3txt p{margin:0}
+.intro{font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.5;opacity:.9}
+.mis{font:700 clamp(1.6rem,2.6vw,2.6rem)/1.2 'Montserrat',system-ui,sans-serif;text-wrap:balance}
+.say{font:700 clamp(1rem,1.3vw,1.2rem)/1.5 'Montserrat',system-ui,sans-serif}
+mark{background:linear-gradient(transparent 58%,#e5a044aa 58%);color:inherit;padding:0 .12em}
+.card3{background:var(--card);color:var(--t3);border-radius:26px;padding:clamp(22px,3vw,44px);box-shadow:0 14px 36px #0003}
+.card3 h3{margin:0;font:600 clamp(1.05rem,1.6vw,1.45rem)/1.3 'Montserrat',system-ui,sans-serif;text-wrap:balance}
+.card3 .sub{margin:.3em 0 1.1em;font-size:clamp(.82rem,1.1vw,1rem);opacity:.85}
+button:focus-visible,.src:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.rw{width:100%;display:grid;grid-template-columns:clamp(112px,11vw,156px) 1fr 2.3em;align-items:center;gap:12px;background:transparent;border:2px solid transparent;border-radius:12px;padding:8px 10px;color:var(--t3);font:600 clamp(.84rem,1.15vw,1.04rem) 'Montserrat',system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.rw:hover{background:#28626a12}
+.rw[aria-pressed=true]{background:#28626a14;border-color:#28626a55}
+.dd{display:grid;grid-template-columns:repeat(16,1fr);gap:clamp(2px,.35vw,5px)}
+.dd i{aspect-ratio:1;border-radius:50%;border:2px solid #28626a38;transform:scale(.8);transition:background .3s,border-color .3s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+#s3.in .dd i.on{background:var(--t3);border-color:var(--t3);transform:scale(1);transition-delay:var(--dl,0ms)}
+.rw[aria-pressed=true] .dd i.on{background:#e5a044!important;border-color:#e5a044!important}
+#s3.in .rw[aria-pressed=true] .vl{font:600 1.05em 'Montserrat',system-ui,sans-serif;text-align:right}
+.cap{text-align:center;font:600 clamp(1rem,1.45vw,1.3rem)/1.4 'Montserrat',system-ui,sans-serif;min-height:3.2em;margin:.9em 0 0}
+.cap .n{font:400 2.3em/1 'Chau Philomene One',system-ui,sans-serif;vertical-align:-.12em;margin:0 .08em}
+.pct{display:inline-block;background:#e5a044;color:#28626a;border-radius:999px;padding:.05em .65em;margin-left:.35em;font-size:.88em}
+.note3{display:flex;gap:10px;align-items:flex-start;margin:.9em 0 0;font-size:clamp(.78rem,1vw,.92rem);line-height:1.5;background:#28626a14;border-radius:12px;padding:10px 14px}
+.note3 i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--t3);color:#fff;font:700 .8rem/20px 'Montserrat',sans-serif;text-align:center;font-style:normal}
+.src{display:inline-flex;align-items:center;gap:10px;margin-top:1em;background:var(--t3);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font:600 clamp(.86rem,1.05vw,.98rem) 'Montserrat',system-ui,sans-serif;transition:transform .25s,background .25s}
+.src:hover{transform:translateY(-2px);background:#1f4f56}
+.src svg{width:18px;height:18px}
+@media (max-width:900px){
+#s3::before{background-position:28% center}
+#s3::after{background:linear-gradient(to left,var(--panel) 0,var(--panel) 30%,color-mix(in srgb,var(--panel) 52%,transparent) 100%)}
+.s3in{grid-template-columns:1fr;gap:20px;padding:34px 16px 46px}
+.rw{grid-template-columns:104px 1fr 1.8em;gap:8px;padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){.s3l>*,.card3,.dd i{transition:none!important}}
+.s3in{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:stretch;row-gap:clamp(20px,3vw,40px)}
+/* >>> JUDUL "MEMBACA ANGKA": ubah text-shadow di aturan di bawah ini untuk mengatur bayangan <<< */
+.hl{justify-self:start;width:100%;margin:0 0 .04em -.02em;font:400 min(13.5cqw,5.8rem)/1 'Chau Philomene One',system-ui,sans-serif;color:var(--t3);text-transform:uppercase;white-space:nowrap;letter-spacing:.012em;text-align:left;text-shadow:.022em .03em 0 rgba(238,243,239,.72),.04em .055em .05em rgba(238,243,239,.4);opacity:0;transform:translateY(-30px);transition:opacity .45s,transform .5s}
+#s3.in .hl{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--o,0)*140ms)}
+.s3l{grid-template-rows:1fr;align-content:stretch}
+.s3txt{align-content:center}
+.card3{display:flex;flex-direction:column;justify-content:center}
+@media (max-width:900px){.s3in{grid-template-columns:1fr;grid-template-rows:auto}}
+@media (prefers-reduced-motion:reduce){.hl{transition:none!important}}
+.s3in{grid-template-rows:auto;align-items:start}
+.s3l{grid-template-rows:auto;align-content:start;container-type:inline-size}
+.card3{display:block}

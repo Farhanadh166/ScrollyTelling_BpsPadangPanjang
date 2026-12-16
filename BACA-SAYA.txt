@@ -1,0 +1,32 @@
+PROYEK: Di Balik Tenangnya Kota Padang Panjang
+
+CARA MEMBUKA
+Jalankan lewat server lokal, misalnya http://localhost/Proyek_ScrollyTelling/ di Laragon (jangan buka index.html langsung). Butuh internet untuk font Google (Chau Philomene One dan Montserrat) serta MapLibre GL JS/CSS 6.3.0. Peta memakai GeoJSON lokal dan tidak memuat tile atau membutuhkan API key.
+
+ISI FOLDER
+index.html        Isi (teks) keempat slide. Tiap slide diberi penanda  <!-- ===== SLIDE n ===== -->
+gambar/           Semua gambar (lukisan, pose, latar, logo, bentuk gelembung)
+                  SLIDE 5: 6 gambar bencana (sudah lengkap):
+                    - angin-puyuh.webp
+                    - longsor.webp
+                    - banjir-bandang.webp
+                    - banjir.webp
+                    - gempa-bumi.webp
+                    - gunung-meletus.webp
+kode/             Kode per slide:
+  umum.css          Warna, font dasar, mode gelap
+  slide1.css / slide1.js
+  slide2.css / slide2.js
+  slide3.css / slide3.js
+  slide4.css / slide4.js    Peta 2D/3D kelurahan
+  slide5.css / slide5.js    Pembuka + kartu bencana (satu slide, dua tahap); kartu membalik dan membesar di tengah
+  peta-map.js               Gaya MapLibre dan pergantian mode
+  peta-data.js              Data lokal hasil konversi GeoJSON
+final_desa_1374_2026-1.geojson  Sumber geometri kelurahan
+
+MENGATUR BAYANGAN JUDUL "MEMBACA ANGKA"
+Buka kode/slide3.css, cari tulisan  >>> JUDUL  atau  text-shadow:.022em
+Aturannya bernama .hl
+
+MENGGANTI GAMBAR
+Timpa berkas di folder gambar/ dengan nama yang sama.

@@ -1,0 +1,352 @@
+/* SLIDE 6: Aktivitas Manusia (BPS Kota Padang Panjang, Podes 2025 Tabel 7.3) */
+
+#s6 {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate
+}
+
+.s6in {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(26px, 4.5vw, 72px);
+    align-items: center;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: clamp(36px, 5vw, 72px) clamp(22px, 4vw, 64px)
+}
+
+/* animasi masuk */
+.s6-title,
+.s6-story,
+.s6-nav,
+.s6-right {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .5s, transform .6s
+}
+
+#s6.in .s6-title,
+#s6.in .s6-story,
+#s6.in .s6-nav,
+#s6.in .s6-right {
+    opacity: 1;
+    transform: none;
+    transition: opacity .75s, transform .85s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: calc(var(--o, 0)*120ms)
+}
+
+/* kolom kiri */
+.s6-left {
+    display: grid;
+    gap: clamp(18px, 2.4vw, 30px);
+    justify-items: start;
+    align-content: center
+}
+
+.s6-title {
+    margin: 0;
+    font: 400 clamp(2.7rem, 5.4vw, 5rem)/.98 'Chau Philomene One', system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    color: var(--orange);
+    text-shadow: .03em .045em .028em rgba(40, 98, 106, .24), .045em .07em .08em rgba(40, 98, 106, .1);
+    text-wrap: balance
+}
+
+.s6-story {
+    display: grid;
+    gap: 14px;
+    max-width: 34em;
+    min-height: 7.5em;
+    transition: opacity .22s ease, transform .22s ease
+}
+
+.s6-story.swapping {
+    opacity: 0;
+    transform: translateY(6px)
+}
+
+.s6-p {
+    margin: 0;
+    font: 500 clamp(.96rem, 1.28vw, 1.15rem)/1.6 'Montserrat', system-ui, sans-serif;
+    color: var(--ink)
+}
+
+/* navigasi & pengontrol aktivitas */
+.s6-nav {
+    width: min(100%, 440px);
+    display: grid;
+    gap: 14px;
+    padding-top: clamp(14px, 2vw, 20px);
+    border-top: 1px solid color-mix(in srgb, var(--teal) 24%, transparent)
+}
+
+.s6-next {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--teal);
+    font: 700 clamp(.98rem, 1.25vw, 1.12rem)/1.3 'Montserrat', system-ui, sans-serif;
+    cursor: pointer;
+    text-align: left;
+    transition: color .2s, transform .2s, background .2s
+}
+
+.s6-next:hover {
+    color: var(--orange);
+    background: color-mix(in srgb, var(--teal) 7%, transparent);
+    padding-inline: 10px
+}
+
+.s6-next:active {
+    transform: translateY(1px)
+}
+
+.s6-next:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px
+}
+
+.s6-next svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    transition: transform .25s ease
+}
+
+.s6-next:hover svg {
+    transform: translateY(3px)
+}
+
+.s6-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.s6-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.s6-dot {
+    width: 28px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--teal) 24%, transparent);
+    cursor: pointer;
+    transition: width .25s, background .25s
+}
+
+.s6-dot:hover {
+    background: color-mix(in srgb, var(--teal) 48%, transparent)
+}
+
+.s6-dot[aria-selected="true"] {
+    width: 42px;
+    background: var(--orange)
+}
+
+.s6-dot:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px
+}
+
+.s6-count {
+    font: 600 .8rem/1 'Montserrat', system-ui, sans-serif;
+    letter-spacing: .06em;
+    color: var(--teal);
+    opacity: .8
+}
+
+.s6-src {
+    margin: 0;
+    font: 500 .76rem/1.45 'Montserrat', system-ui, sans-serif;
+    color: var(--ink);
+    opacity: .68
+}
+
+/* kolom kanan */
+.s6-right {
+    display: grid;
+    gap: clamp(14px, 2vw, 22px);
+    align-content: center
+}
+
+.s6-stat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
+    padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2.2vw, 24px);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--panel2) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 14%, transparent);
+    box-shadow: 0 8px 24px rgba(20, 50, 56, .06);
+    transition: opacity .22s ease, transform .22s ease
+}
+
+.s6-stat.swapping {
+    opacity: 0;
+    transform: translateY(6px)
+}
+
+.s6-num {
+    font: 400 clamp(3.6rem, 6.5vw, 5.4rem)/.9 'Chau Philomene One', system-ui, sans-serif;
+    color: var(--teal);
+    min-width: 1.45ch;
+    text-align: center
+}
+
+.s6-stat-copy {
+    display: grid;
+    gap: 4px
+}
+
+.s6-unit {
+    font: 700 clamp(1rem, 1.3vw, 1.18rem)/1.25 'Montserrat', system-ui, sans-serif;
+    color: var(--ink)
+}
+
+.s6-desc {
+    margin: 0;
+    font: 500 clamp(.9rem, 1.15vw, 1.04rem)/1.45 'Montserrat', system-ui, sans-serif;
+    color: var(--ink)
+}
+
+.s6-districts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px
+}
+
+.s6-districts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--teal) 10%, transparent);
+    color: var(--teal);
+    font: 600 .76rem/1.35 'Montserrat', system-ui, sans-serif
+}
+
+.s6-districts b {
+    font-weight: 700
+}
+
+/* ilustrasi tanpa border: tepi putih dari ekspor difeather ke transparan agar menyatu dengan latar */
+.s6-visual {
+    margin: 0;
+    position: relative;
+    border: 0;
+    display: flex;
+    justify-content: center;
+    transition: opacity .22s ease, transform .22s ease
+}
+
+.s6-visual.swapping {
+    opacity: 0;
+    transform: translateY(6px)
+}
+
+.s6-visual img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(210px, 34svh, 340px);
+    object-fit: contain;
+    border: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+    mask-composite: intersect
+}
+
+.s6-foot {
+    margin: 0;
+    max-width: 44em;
+    font: 500 clamp(.82rem, 1.02vw, .92rem)/1.55 'Montserrat', system-ui, sans-serif;
+    color: var(--ink);
+    opacity: .8
+}
+
+@media (max-width:900px) {
+    #s6 {
+        min-height: auto
+    }
+
+    .s6in {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 40px 20px 52px
+    }
+
+    .s6-left,
+    .s6-right {
+        display: contents
+    }
+
+    .s6-title {
+        order: 1
+    }
+
+    .s6-stat {
+        order: 2
+    }
+
+    .s6-visual {
+        order: 3
+    }
+
+    .s6-story {
+        order: 4;
+        min-height: 0
+    }
+
+    .s6-nav {
+        order: 5;
+        width: 100%
+    }
+
+    .s6-foot {
+        order: 6
+    }
+
+    .s6-visual img {
+        height: clamp(190px, 48vw, 280px)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .s6-title,
+    .s6-story,
+    .s6-nav,
+    .s6-right,
+    .s6-stat,
+    .s6-visual,
+    .s6-next,
+    .s6-next svg,
+    .s6-dot {
+        transition: none !important
+    }
+}

@@ -1,0 +1,103 @@
+/* SLIDE 8: Rambu Itu Muncul Lagi (Pembuka Beranimasi + Stage Interaktif 4 Sarana Mitigasi) */
+
+#s8{position:relative;background:var(--bg);color:var(--ink);overflow:hidden;isolation:isolate}
+
+/* BAGIAN 1: PEMBUKA */
+.s8-open{position:relative;min-height:100svh;width:100%;display:grid;place-content:center;justify-items:center;text-align:center;padding:clamp(44px,6svh,80px) clamp(22px,4vw,64px);overflow:hidden}
+.s8-route-bg{position:absolute;inset:0;pointer-events:none;color:var(--sign);opacity:.16}
+.s8-route-bg svg{width:100%;height:100%}
+.s8-route-line{animation:s8dash 18s linear infinite}
+.s8-route-line-2{animation-duration:26s;animation-direction:reverse;opacity:.65}
+@keyframes s8dash{to{stroke-dashoffset:-280}}
+
+.s8-open-in{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(16px,2.4vw,26px);max-width:44em}
+.s8-emblem{position:relative;width:clamp(136px,16vw,176px);height:clamp(158px,18.5vw,204px);display:grid;place-items:center}
+.s8-emblem-ring{position:absolute;inset:4px;border-radius:18px;border:2px solid var(--sign);opacity:.32;animation:s8pulse 2.6s ease-out infinite}
+@keyframes s8pulse{0%{transform:scale(.95);opacity:.5}100%{transform:scale(1.26);opacity:0}}
+.s8-emblem-img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,.16))}
+
+.s8-title{margin:0;font:400 clamp(3rem,6.8vw,6.2rem)/.96 'Chau Philomene One',system-ui,sans-serif;text-transform:uppercase;color:var(--teal);text-shadow:.018em .026em .02em rgba(0,0,0,.22),.03em .05em .08em rgba(0,0,0,.1);text-wrap:balance}
+.s8-lead{margin:0;max-width:34em;font:500 clamp(1.04rem,1.45vw,1.28rem)/1.6 'Montserrat',system-ui,sans-serif}
+.s8-lead strong{color:var(--teal);font-weight:700}
+.s8-hint{margin-top:8px;display:inline-block;font:700 .78rem/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);opacity:.78;animation:s8h 1.8s ease-in-out infinite}
+@keyframes s8h{50%{transform:translateY(6px)}}
+
+/* BAGIAN 2: ISI */
+.s8in{min-height:100svh;width:100%;max-width:1360px;margin:0 auto;padding:clamp(44px,6svh,76px) clamp(22px,4vw,64px);display:grid;align-content:center;gap:clamp(26px,3.6svh,40px)}
+
+/* header atas */
+.s8-head{display:grid;justify-items:start}
+.s8-head-main{display:grid;gap:8px}
+.s8-kicker{font:700 .76rem/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);opacity:.82}
+.s8-head h3{margin:0;font:400 clamp(2.1rem,4vw,3.4rem)/1.02 'Chau Philomene One',system-ui,sans-serif;text-transform:uppercase;color:var(--teal);text-wrap:balance}
+
+/* animasi masuk pembuka & isi */
+.s8-emblem,.s8-title,.s8-lead,.s8-hint,.s8-head,.s8-card,.s8-spotlight{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+#s8.in .s8-emblem,#s8.in .s8-title,#s8.in .s8-lead,#s8.in .s8-hint{opacity:1;transform:none;transition-delay:calc(var(--o,0)*110ms)}
+#s8.in-body .s8-head,#s8.in-body .s8-card,#s8.in-body .s8-spotlight{opacity:1;transform:none;transition-delay:calc(var(--o,0)*100ms)}
+
+/* stage 2 kolom: 4 kartu (kiri) + panel spotlight interaktif (kanan) */
+.s8-stage{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(20px,3vw,34px);align-items:stretch}
+.s8-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.s8-card{width:100%;height:100%;display:grid;align-content:start;gap:10px;padding:clamp(18px,2.2vw,24px);border:2px solid color-mix(in srgb,var(--teal) 14%,transparent);border-radius:20px;background:var(--panel2);color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 10px 26px rgba(20,50,56,.07);transition:opacity .55s ease,transform .25s ease,border-color .2s ease,box-shadow .25s ease}
+.s8-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--teal) 38%,transparent);box-shadow:0 16px 32px rgba(20,50,56,.13)}
+.s8-card[aria-pressed="true"]{border-color:var(--orange);box-shadow:0 16px 34px rgba(20,50,56,.15);transform:translateY(-2px)}
+.s8-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.s8-card.is-featured{background:linear-gradient(155deg,color-mix(in srgb,var(--sign) 10%,var(--panel2)),var(--panel2));border-color:color-mix(in srgb,var(--sign) 38%,transparent)}
+.s8-card.is-featured[aria-pressed="true"]{border-color:var(--orange)}
+
+.s8-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.s8-ico{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--teal) 11%,transparent);color:var(--teal);display:grid;place-items:center;flex:none;transition:transform .25s ease,background .25s ease,color .25s ease}
+.s8-card:hover .s8-ico{transform:scale(1.06)}
+.s8-card.is-featured .s8-ico{background:var(--sign);color:#fff}
+.s8-card[aria-pressed="true"] .s8-ico{background:var(--orange);color:#1f4a52}
+.s8-ico svg{width:22px;height:22px}
+.s8-tag{padding:3px 10px;border-radius:999px;background:var(--orange);color:#1f4a52;font:700 .7rem/1.3 'Montserrat',system-ui,sans-serif}
+.s8-card h4{margin:0;font:700 clamp(.98rem,1.22vw,1.1rem)/1.3 'Montserrat',system-ui,sans-serif;color:var(--teal)}
+.s8-card p{margin:0;font:500 clamp(.84rem,1.02vw,.94rem)/1.52 'Montserrat',system-ui,sans-serif;opacity:.9}
+
+/* panel spotlight kanan dengan ilustrasi SVG animasi */
+.s8-spotlight{display:grid;grid-template-rows:auto 1fr;border-radius:24px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--teal) 14%,transparent);box-shadow:0 16px 40px rgba(20,50,56,.11);overflow:hidden}
+.s8-spot-art{position:relative;height:clamp(170px,22svh,220px);background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 12%,var(--bg)),color-mix(in srgb,var(--sign) 10%,var(--bg)));display:grid;place-items:center;padding:18px;overflow:hidden;transition:opacity .2s ease}
+.s8-spot-art.swapping,.s8-spot-body.swapping{opacity:0}
+.s8-spot-art svg{width:100%;max-width:260px;height:100%;overflow:visible}
+
+/* animasi di dalam SVG spotlight */
+.svg-wave{transform-origin:center;animation:s8wave 2.2s ease-out infinite}
+.svg-wave-2{animation-delay:.7s}
+@keyframes s8wave{0%{opacity:.85;transform:scale(.82)}100%{opacity:0;transform:scale(1.32)}}
+.svg-float{animation:s8float 3.2s ease-in-out infinite}
+@keyframes s8float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.svg-arrow{animation:s8arrow 1.8s ease-in-out infinite}
+@keyframes s8arrow{0%,100%{transform:translateX(-3px)}50%{transform:translateX(5px)}}
+.svg-flow{stroke-dasharray:10 10;animation:s8flow 2.4s linear infinite}
+@keyframes s8flow{to{stroke-dashoffset:-40}}
+
+.s8-spot-body{padding:clamp(20px,2.6vw,30px);display:grid;align-content:space-between;gap:12px;transition:opacity .2s ease}
+.s8-spot-step{font:700 .74rem/1.2 'Montserrat',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.s8-spot-body h4{margin:0;font:400 clamp(1.45rem,2.3vw,1.95rem)/1.12 'Chau Philomene One',system-ui,sans-serif;text-transform:uppercase;color:var(--teal)}
+.s8-spot-tip{margin:0;font:500 clamp(.9rem,1.12vw,1.02rem)/1.58 'Montserrat',system-ui,sans-serif}
+.s8-spot-q{padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--teal) 9%,transparent);font:600 clamp(.84rem,1.02vw,.94rem)/1.45 'Montserrat',system-ui,sans-serif;color:var(--teal)}
+
+.s8-spot-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}
+.s8-spot-dots{display:flex;align-items:center;gap:7px}
+.s8-dot{width:24px;height:8px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--teal) 22%,transparent);cursor:pointer;transition:width .25s,background .25s}
+.s8-dot[aria-selected="true"]{width:38px;background:var(--orange)}
+.s8-dot:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.s8-next{padding:10px 16px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:600 .86rem/1.2 'Montserrat',system-ui,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.s8-next:hover{transform:translateY(-1px);background:#1f4f56}
+.s8-next:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s8-next{color:#10242a}}
+:root[data-theme="dark"] .s8-next{color:#10242a}
+
+@media (max-width:980px){
+.s8-stage{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+.s8in{padding:34px 16px 48px}
+.s8-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+.s8-route-line,.s8-emblem-ring,.s8-hint,.svg-wave,.svg-float,.svg-arrow,.svg-flow{animation:none!important}
+.s8-emblem,.s8-title,.s8-lead,.s8-hint,.s8-head,.s8-card,.s8-spotlight,.s8-spot-art,.s8-spot-body,.s8-dot,.s8-next{transition:none!important}
+}
