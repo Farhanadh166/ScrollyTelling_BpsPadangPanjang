@@ -52,7 +52,7 @@
 #s4{min-height:auto}
 .s4in{grid-template-columns:1fr;gap:28px;padding:40px 22px 52px}
 .s4-map-card{height:clamp(340px,72vw,500px);border-radius:20px}
-.s4-copy{gap:18px}
+.s4-copy{order:-1;gap:18px}
 .s4-title{font-size:clamp(2.6rem,9vw,4rem)}
 .s4-intro{max-width:38em}
 }
