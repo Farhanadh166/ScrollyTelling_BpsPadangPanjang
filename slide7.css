@@ -87,7 +87,7 @@
 .s7-open{min-height:86svh;padding:24px 16px;align-items:end}
 .s7-open-copy{max-width:100%}
 .s7in{grid-template-columns:1fr;gap:16px;padding:14px 16px 46px}
-.s7-stage{order:-1;position:sticky;top:0;z-index:3;height:auto;padding:8px 0 10px;background:transparent}
+.s7-stage{order:-1;position:sticky;top:0;z-index:3;height:auto;padding:calc(58px + env(safe-area-inset-top,0px)) 0 10px;background:transparent}
 .s7-card{border-radius:16px;padding:12px 14px;gap:8px;box-shadow:0 10px 26px rgba(20,50,56,.16)}
 .s7-card-head h3{font-size:.94rem}
 .s7-sub{display:none}
