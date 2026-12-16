@@ -140,8 +140,8 @@
   } else {
     new IntersectionObserver(function (entries) {
       var r = entries[0].intersectionRatio;
-      if (r >= 0.35) enter();
-      else if (r < 0.05) leave();
-    }, { threshold: [0, 0.05, 0.35, 0.8] }).observe(sec);
+      if (r >= 0.15) enter();
+      else if (r < 0.03) leave();
+    }, { threshold: [0, 0.03, 0.15, 0.35, 0.8] }).observe(sec);
   }
 })();
