@@ -143,7 +143,8 @@
     var inData = dataEl.getBoundingClientRect().top <= innerHeight * 0.62;
     sec.classList.toggle('is-data', inData);
 
-    var triggerY = innerHeight * 0.72;
+    var isMob = innerWidth <= 900;
+    var triggerY = innerHeight * (isMob ? 0.8 : 0.72);
     var count = 1;
     stepCards.forEach(function (sc) {
       if (sc.getBoundingClientRect().top <= triggerY) {
@@ -155,8 +156,9 @@
 
     var activeStep = 1;
     var activeBar = 0;
+    var stepLine = innerHeight * (isMob ? 0.65 : 0.55);
     steps.forEach(function (st) {
-      if (st.getBoundingClientRect().top <= innerHeight * 0.55) {
+      if (st.getBoundingClientRect().top <= stepLine) {
         activeStep = Number(st.getAttribute('data-step'));
         var b = st.getAttribute('data-bar');
         activeBar = b !== null ? Number(b) : -1;
