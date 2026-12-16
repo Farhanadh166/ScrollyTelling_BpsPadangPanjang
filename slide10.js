@@ -14,7 +14,7 @@
     sec.classList.add('in');
   } else {
     new IntersectionObserver(function (entries) {
-      if (entries[0].intersectionRatio >= 0.18) sec.classList.add('in');
-    }, { threshold: [0, 0.18, 0.5] }).observe(sec);
+      if (entries[0].intersectionRatio >= 0.06) sec.classList.add('in');
+    }, { threshold: [0, 0.06, 0.25] }).observe(sec);
   }
 })();
