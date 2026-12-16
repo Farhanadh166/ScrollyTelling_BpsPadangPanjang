@@ -7,7 +7,7 @@
   <title>Di Balik Tenangnya Kota Padang Panjang</title>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Chau+Philomene+One&family=Montserrat:ital,wght@0,500;0,600;0,700;1,700&display=swap">
-  <link rel="stylesheet" href="umum.css?v=4">
+  <link rel="stylesheet" href="umum.css?v=5">
   <link rel="stylesheet" href="slide1.css">
   <link rel="stylesheet" href="slide2.css">
   <link rel="stylesheet" href="slide3.css">
@@ -74,6 +74,13 @@
     <button type="button" class="story-dot" data-target="s10" data-label="10 · Penutup"
       aria-label="Ke Bab 10: Penutup"></button>
   </nav>
+  <div class="m-nav" id="m-nav">
+    <button type="button" class="m-nav-btn" id="m-nav-btn" aria-expanded="false" aria-controls="m-nav-menu">
+      <span id="m-nav-label">1 · Pembuka</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12l4-4 4 4"/></svg>
+    </button>
+    <div class="m-nav-menu" id="m-nav-menu" role="menu" hidden></div>
+  </div>
   <!-- ===== SLIDE 1 ===== -->
   <header class="hero" id="hero">
     <img class="logo" alt="Badan Pusat Statistik Kota Padang Panjang" src="logo-bps-padang-panjang.webp">
@@ -95,12 +102,11 @@
     <div class="pin">
       <div class="scene" style="position:absolute;inset:0">
         <img class="bg2" alt="" src="slide2-latar-pasar.webp" loading="lazy" decoding="async">
-        <img class="pose p3 on" alt="Rani dan adiknya berdiri membelakangi, memandang ke depan"
-          src="slide2-pose-4.webp" loading="lazy" decoding="async">
-        <img class="pose p0" alt="Rani dan adiknya melihat rambu; adik menunjuk" src="slide2-pose-1.webp"
+        <img class="pose p3 on" alt="Rani dan adiknya berdiri membelakangi, memandang ke depan" src="slide2-pose-4.webp"
           loading="lazy" decoding="async">
-        <img class="pose p1" alt="Adik bertanya kepada Rani" src="slide2-pose-2.webp" loading="lazy"
+        <img class="pose p0" alt="Rani dan adiknya melihat rambu; adik menunjuk" src="slide2-pose-1.webp" loading="lazy"
           decoding="async">
+        <img class="pose p1" alt="Adik bertanya kepada Rani" src="slide2-pose-2.webp" loading="lazy" decoding="async">
         <img class="pose p2" alt="Rani menjelaskan kepada adik" src="slide2-pose-3.webp" loading="lazy"
           decoding="async">
         <div class="fade"></div>
@@ -196,8 +202,8 @@
   <!-- ===== SLIDE 5: KENALI BENCANANYA (pembuka + kartu = satu slide, dua tahap) ===== -->
   <section id="s5" aria-label="Kenali bencananya">
     <div class="s5-pin">
-      <div class="s5-bg" aria-hidden="true"><img src="slide2-latar-pasar.webp" alt="" loading="lazy"
-          decoding="async"></div>
+      <div class="s5-bg" aria-hidden="true"><img src="slide2-latar-pasar.webp" alt="" loading="lazy" decoding="async">
+      </div>
       <div class="s5-open">
         <h2 class="s5-title">Kenali Bencananya</h2>
         <p class="s5-sub">Rani memilih kartu gempa. Adiknya memilih banjir. Ketuk kartu untuk mengenal tiap bencana.</p>
@@ -249,8 +255,8 @@
             </div>
           </div>
           <figure class="s6-visual" id="s6-visual">
-            <img id="s6-img" src="slide6-1.webp"
-              alt="Ilustrasi peningkatan kepemilikan kendaraan roda empat atau lebih" loading="lazy">
+            <img id="s6-img" src="slide6-1.webp" alt="Ilustrasi peningkatan kepemilikan kendaraan roda empat atau lebih"
+              loading="lazy">
           </figure>
           <p class="s6-foot">Aktivitas manusia dan perubahan lingkungan menjadi salah satu konteks penting untuk
             memahami dampak perubahan iklim terhadap kehidupan masyarakat.</p>
@@ -380,8 +386,7 @@
       <div class="s8-open-in">
         <div class="s8-emblem" style="--o:0">
           <span class="s8-emblem-ring" aria-hidden="true"></span>
-          <img class="s8-emblem-img" src="jalurevakuasi.png" alt="Rambu jalur evakuasi" loading="lazy"
-            decoding="async">
+          <img class="s8-emblem-img" src="jalurevakuasi.png" alt="Rambu jalur evakuasi" loading="lazy" decoding="async">
         </div>
         <h2 class="s8-title" style="--o:1">Rambu Itu<br>Muncul Lagi</h2>
         <p class="s8-lead" style="--o:2">Di daftar sarana mitigasi, Rani mengenali sesuatu yang dilihatnya sore tadi.
@@ -491,8 +496,8 @@
   <!-- ===== SLIDE 10: PENUTUP (MAKAN MALAM BERSAMA IBU) ===== -->
   <section id="s10" aria-label="Penutup cerita Rani dan keluarganya">
     <div class="s10-scene">
-      <img class="s10-bg" src="slide9.webp"
-        alt="Rani, adiknya, dan Ibu makan malam bersama di bawah lampu hangat" loading="lazy">
+      <img class="s10-bg" src="slide9.webp" alt="Rani, adiknya, dan Ibu makan malam bersama di bawah lampu hangat"
+        loading="lazy">
       <div class="s10-glow" aria-hidden="true"></div>
       <div class="s10-shade" aria-hidden="true"></div>
       <div class="s10-copy">
@@ -506,8 +511,7 @@
       <div class="s10-end-in">
         <div class="s10-end-top">
           <div class="s10-brand">
-            <img class="s10-logo" src="logo-bps-padang-panjang.webp" alt="BPS Kota Padang Panjang"
-              loading="lazy">
+            <img class="s10-logo" src="logo-bps-padang-panjang.webp" alt="BPS Kota Padang Panjang" loading="lazy">
             <div class="s10-brand-copy">
               <strong>BPS Kota Padang Panjang</strong>
               <span>Kesiapsiagaan dimulai dari keluarga — kenali jalur evakuasi dan titik kumpul terdekat.</span>
@@ -520,15 +524,30 @@
           <div class="s10-col">
             <h3>Daftar Pustaka</h3>
             <ul>
-              <li>Badan Nasional Penanggulangan Bencana. (t.t.). <em>Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana.</em> Diakses pada 16 Desember 2026, dari <a href="https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf" target="_blank" rel="noopener noreferrer">https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf</a></li>
-              <li>Badan Penanggulangan Bencana Daerah Provinsi Sumatera Barat. (2026). <em>Siaga Darurat Bencana Hidrometeorologi Provinsi Sumatera Barat (SK Gubernur Sumatera Barat Nomor 360-693-2026).</em> Diakses pada 16 Desember 2026, dari <a href="https://bpbd.sumbarprov.go.id/" target="_blank" rel="noopener noreferrer">https://bpbd.sumbarprov.go.id/</a> dan <a href="https://www.instagram.com/share/BCRC6tziQY" target="_blank" rel="noopener noreferrer">https://www.instagram.com/share/BCRC6tziQY</a></li>
-              <li>Badan Pusat Statistik Kota Padang Panjang. (30 Januari 2026). <em>Statistik Potensi Desa Kota Padang Panjang 2025.</em> Diakses pada 16 Desember 2026, dari <a href="https://padangpanjangkota.bps.go.id/id/publication/2026/01/30/60b60f939ffc4097c011753a/statistik-potensi-desa-kota-padang-panjang-2025.html" target="_blank" rel="noopener noreferrer">https://padangpanjangkota.bps.go.id/id/publication/2026/01/30/60b60f939ffc4097c011753a/statistik-potensi-desa-kota-padang-panjang-2025.html</a></li>
+              <li>Badan Nasional Penanggulangan Bencana. (t.t.). <em>Buku Saku Tanggap Tangkas Tangguh Menghadapi
+                  Bencana.</em> Diakses pada 16 Desember 2026, dari <a
+                  href="https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer">https://bnpb.go.id/storage/app/media/Buku%20BNPB/Buku%20Saku%20Bencana%20BNPB.pdf</a>
+              </li>
+              <li>Badan Penanggulangan Bencana Daerah Provinsi Sumatera Barat. (2026). <em>Siaga Darurat Bencana
+                  Hidrometeorologi Provinsi Sumatera Barat (SK Gubernur Sumatera Barat Nomor 360-693-2026).</em> Diakses
+                pada 16 Desember 2026, dari <a href="https://bpbd.sumbarprov.go.id/" target="_blank"
+                  rel="noopener noreferrer">https://bpbd.sumbarprov.go.id/</a> dan <a
+                  href="https://www.instagram.com/share/BCRC6tziQY" target="_blank"
+                  rel="noopener noreferrer">https://www.instagram.com/share/BCRC6tziQY</a></li>
+              <li>Badan Pusat Statistik Kota Padang Panjang. (30 Januari 2026). <em>Statistik Potensi Desa Kota Padang
+                  Panjang 2025.</em> Diakses pada 16 Desember 2026, dari <a
+                  href="https://padangpanjangkota.bps.go.id/id/publication/2026/01/30/60b60f939ffc4097c011753a/statistik-potensi-desa-kota-padang-panjang-2025.html"
+                  target="_blank"
+                  rel="noopener noreferrer">https://padangpanjangkota.bps.go.id/id/publication/2026/01/30/60b60f939ffc4097c011753a/statistik-potensi-desa-kota-padang-panjang-2025.html</a>
+              </li>
             </ul>
           </div>
           <div class="s10-col">
-             <h3>Pengarah</h3>
+            <h3>Pengarah</h3>
             <ul class="s10-credits">
-              <li><span>Easbi Iksan <em>(Penata Komputer Ahli Muda)</em></span></li>
+              <li><strong><span>Easbi Iksan <em>(Penata Komputer Ahli Muda)</em></span></strong></li>
             </ul>
             <h3>Penyusun</h3>
             <ul class="s10-credits">
@@ -542,7 +561,7 @@
     </footer>
   </section>
 
-  <script src="slide1.js?v=4"></script>
+  <script src="slide1.js?v=5"></script>
   <script src="slide2.js"></script>
   <script src="slide3.js"></script>
   <script src="peta-data.js"></script>
