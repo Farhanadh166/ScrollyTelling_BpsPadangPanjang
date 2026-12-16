@@ -55,8 +55,9 @@
 @media (max-width:700px){
 .s10-scene{min-height:84svh}
 .s10-bg{object-position:center 20%}
-.s10-brand{align-items:flex-start}
-.s10-logo{height:38px}
+.s10-end{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.s10-brand{flex-direction:column;align-items:flex-start;gap:12px}
+.s10-logo{height:40px}
 .s10-top{width:100%;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
