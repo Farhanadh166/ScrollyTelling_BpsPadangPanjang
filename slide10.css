@@ -58,7 +58,8 @@
 .s10-end{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .s10-brand{flex-direction:column;align-items:flex-start;gap:12px}
 .s10-logo{height:40px}
-.s10-top{width:100%;text-align:center}
+.s10-top{width:100%;min-height:44px;text-align:center}
+.s10-col a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){
 .s10-bg,.s10-lead,.s10-say,.s10-reply,.s10-top{transition:none!important}

@@ -93,7 +93,7 @@
 .s7-sub{display:none}
 .s7-legend{margin-top:4px;gap:10px;font-size:.68rem}
 .s7-bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.s7-bar{padding:6px 8px;gap:3px 6px;border-radius:10px}
+.s7-bar{min-height:44px;padding:6px 8px;gap:3px 6px;border-radius:10px}
 .s7-bar-label{font-size:.74rem;line-height:1.2}
 .s7-bar-val{font-size:1.05rem}
 .s7-track{height:6px}
@@ -102,6 +102,9 @@
 .s7-steps{padding:0;gap:14px}
 .s7-step{min-height:auto;opacity:1;transform:none;padding:18px;border-radius:18px;background:color-mix(in srgb,var(--s7-card) 88%,transparent)}
 .s7-step-card,.s7-step-end{min-height:auto}
+}
+@media (max-width:900px) and (max-height:700px){
+.s7-stage{position:relative;top:auto;height:auto}
 }
 @media (prefers-reduced-motion:reduce){
 .s7-bg img,.s7-bg::before,.s7-bg::after,.s7-step,.s7-bar-item,.s7-fill,.s7-bar,.s7-mini-card{transition:none!important}

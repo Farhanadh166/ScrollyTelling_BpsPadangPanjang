@@ -43,7 +43,7 @@ button:focus-visible,.src:focus-visible{outline:3px solid #f59e0b;outline-offset
 #s3::before{background-position:28% center}
 #s3::after{background:linear-gradient(to left,var(--panel) 0,var(--panel) 30%,color-mix(in srgb,var(--panel) 52%,transparent) 100%)}
 .s3in{grid-template-columns:1fr;gap:20px;padding:34px 16px 46px}
-.rw{grid-template-columns:104px 1fr 1.8em;gap:8px;padding:7px 6px}}
+.rw{grid-template-columns:104px 1fr 1.8em;gap:8px;padding:7px 6px;min-height:44px}}
 @media (prefers-reduced-motion:reduce){.s3l>*,.card3,.dd i{transition:none!important}}
 .s3in{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;align-items:stretch;row-gap:clamp(20px,3vw,40px)}
 /* >>> JUDUL "MEMBACA ANGKA": ubah text-shadow di aturan di bawah ini untuk mengatur bayangan <<< */
@@ -52,7 +52,12 @@ button:focus-visible,.src:focus-visible{outline:3px solid #f59e0b;outline-offset
 .s3l{grid-template-rows:1fr;align-content:stretch}
 .s3txt{align-content:center}
 .card3{display:flex;flex-direction:column;justify-content:center}
-@media (max-width:900px){.s3in{grid-template-columns:1fr;grid-template-rows:auto}}
+@media (max-width:900px){
+#s3{grid-template-columns:minmax(0,1fr)}
+.s3in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-width:0}
+.card3{min-width:0}
+}
+@media (max-width:360px){.dd{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.hl{transition:none!important}}
 .s3in{grid-template-rows:auto;align-items:start}
 .s3l{grid-template-rows:auto;align-content:start;container-type:inline-size}

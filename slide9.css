@@ -58,7 +58,7 @@
 .s9-ref{margin:0;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--s9-teal) 16%,transparent);font:500 clamp(.8rem,.98vw,.88rem)/1.5 'Montserrat',system-ui,sans-serif;opacity:.82}
 
 .s9-links{display:flex;flex-wrap:wrap;gap:10px}
-.s9-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font:600 clamp(.84rem,1.02vw,.94rem)/1.25 'Montserrat',system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.s9-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 18px;border-radius:12px;font:600 clamp(.84rem,1.02vw,.94rem)/1.25 'Montserrat',system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s,color .2s}
 .s9-btn svg{width:16px;height:16px;flex:none}
 .s9-btn:hover{transform:translateY(-2px)}
 .s9-btn:focus-visible{outline:3px solid var(--s9-orange);outline-offset:3px}
@@ -70,6 +70,9 @@
 
 @media (max-width:900px){
 .s9in{grid-template-columns:1fr;gap:24px;padding:36px 16px 48px}
+}
+@media (max-width:900px){
+.s9-btn{min-height:44px}
 }
 @media (max-width:560px){
 .s9-facts{grid-template-columns:1fr}

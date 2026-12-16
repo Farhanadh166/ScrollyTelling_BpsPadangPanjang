@@ -22,9 +22,10 @@
 .b3{left:7%;top:45%;--w:16vw}
 .b4{left:25%;top:68%;--w:11vw;font-size:clamp(1.12rem,1.7vw,1.58rem)}
 @media (max-width:900px){
-#s2{height:360svh}
+#s2{height:320svh}
 .pin{display:grid;grid-template-rows:54svh 1fr}
-.scene{position:relative;overflow:hidden}.fade{display:none}
+.scene{position:relative;overflow:hidden}
+.fade{inset:54svh 0 auto;height:clamp(72px,16svh,132px);background:linear-gradient(to bottom,var(--panel) 0%,transparent 100%);opacity:1}
 .pose{left:50%}.p0{height:42.6svh}.p1{height:42.6svh}.p2{height:42.6svh}.p3{height:42.6svh}
 .chat{display:block!important;position:relative;background:var(--panel)}
 .bub{left:50%;top:50%;--w:min(58vw,250px);font-size:.98rem;transform:translate(-50%,-44%) scale(.92)}

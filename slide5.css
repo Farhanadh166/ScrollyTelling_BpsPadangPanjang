@@ -1,7 +1,7 @@
 /* SLIDE 5: Kenali Bencananya. Pembuka + kartu dalam SATU slide (2 tahap), kartu bisa dibalik dan membesar di tengah layar */
 #s5 {
   position: relative;
-  height: 280svh;
+  height: 240svh;
   --panel: #a9c5c0;
   --teal: #28626a;
   --ink: #1f4a52;
@@ -681,6 +681,17 @@
 }
 
 @media (max-width:700px) {
+  .b-src {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+  }
+
+  .b-close {
+    width: 44px;
+    height: 44px
+  }
+
   .s5-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(3, 1fr);

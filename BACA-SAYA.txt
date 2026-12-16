@@ -24,5 +24,9 @@ kode/             Kode per slide:
   peta-data.js              Data lokal hasil konversi GeoJSON
 final_desa_1374_2026-1.geojson  Sumber geometri kelurahan
 
+MENGATUR BAYANGAN JUDUL "MEMBACA ANGKA"
+Buka kode/slide3.css, cari tulisan  >>> JUDUL  atau  text-shadow:.022em
+Aturannya bernama .hl
+
 MENGGANTI GAMBAR
 Timpa berkas di folder gambar/ dengan nama yang sama.
